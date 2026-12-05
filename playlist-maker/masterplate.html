@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en" style="background-color: rgb(19, 19, 19) !important;"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>The Masterplate</title>
+<link href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css" rel="stylesheet">
+<link href="css/custom-styles.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+        :root {
+            --mv-bg: #131313;
+            --mv-surface: #1c1b1b;
+            --mv-surface-lowest: #0e0e0e;
+            --mv-border: #2a2a2d;
+            --mv-green: #1ed760;
+            --mv-text: #ffffff;
+            --mv-muted: #9e9e9e;
+        }
+        html, body {
+            background-color: var(--mv-bg) !important;
+            color: var(--mv-text) !important;
+            font-family: 'Space Grotesk', sans-serif !important;
+            min-height: 100vh;
+        }
+        .navbar {
+            background-color: var(--mv-surface-lowest) !important;
+            border-bottom: 1px solid var(--mv-border) !important;
+            box-shadow: none !important;
+        }
+        .navbar-item.nav-hover-effect {
+            color: var(--mv-muted) !important;
+            transition: color 0.2s ease;
+        }
+        .navbar-item.nav-hover-effect:hover {
+            background-color: transparent !important;
+            color: var(--mv-green) !important;
+        }
+        .box, .has-background-darker {
+            background-color: var(--mv-surface) !important;
+            border: 1px solid var(--mv-border) !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
+            color: var(--mv-text) !important;
+        }
+        .title, .subtitle {
+            color: var(--mv-text) !important;
+        }
+        .subtitle {
+            color: var(--mv-muted) !important;
+        }
+        .has-background-green {
+            background-color: var(--mv-green) !important;
+            border-color: var(--mv-green) !important;
+        }
+        .has-text-green {
+            color: var(--mv-green) !important;
+        }
+    </style>
+</head>
+<body class="has-background-dark has-text-white" style="background-color: rgb(19, 19, 19) !important;">
+<nav aria-label="main-navigation" class="navbar has-shadow py-3" role="navigation">
+<div class="navbar-brand">
+<h1 class="navbar-item is-size-4 has-text-white has-text-weight-bold">Midnight Vinyl</h1>
+<div aria-expanded="false" aria-label="menu" class="navbar-burger" data-target="navbar-links" role="button">
+<span aria-hidden="true" class="has-text-green"></span>
+<span aria-hidden="true" class="has-text-green"></span>
+<span aria-hidden="true" class="has-text-green"></span>
+<span aria-hidden="true" class="has-text-green"></span>
+</div>
+</div>
+<div class="navbar-menu" id="navbar-links">
+<div class="navbar-end">
+<a class="navbar-item nav-hover-effect" href="landingpage.html">Home</a>
+<a class="navbar-item nav-hover-effect" href="cratedigger.html">Crate Digger</a>
+<a class="navbar-item nav-hover-effect" href="library.html">Library</a>
+</div>
+</div>
+</nav>
+<section class="section" style="background-color: rgb(19, 19, 19) !important;">
+<div class="container">
+<div class="columns is-vcentered is-multiline">
+<div class="column is-4-tablet" id="playlist-info">
+<div class="box has-background-darker has-text-white">
+<figure class="image is-4by3 mb-5">
+<img alt="Capa da playlist" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+</figure>
+<h1 class="title is-3 has-text-white mb-2 has-text-weight-bold">Nome da Playlist</h1>
+<p class="subtitle is-6">20 Tracks / <span class="subtitle is-6" id="duracao"></span></p>
+<div class="field">
+<a class="button is-rounded is-fullwidth has-background-green has-text-black has-text-weight-bold" href="#">SALVAR NO SPOTIFY</a>
+</div>
+</div>
+</div>
+<div class="column is-8-tablet">
+<div class="box is-flex is-flex-direction-column" id="tracklist" style="overflow-y: auto; max-height: 600px;">
+<div class="is-flex is-flex-direction-row is-align-items-center py-4 px-2" style="border-bottom: 1px solid #2a2a2a;">
+<div class="has-text-grey is-size-7 mr-5 has-text-weight-bold" style="width: 20px;">01</div>
+<div class="is-flex-grow-1 is-flex is-flex-direction-column">
+<div class="is-flex is-align-items-center mb-1">
+<span class="has-text-white has-text-weight-bold is-size-6 mr-3">Música</span>
+</div>
+<span class="has-text-grey has-text-weight-bold is-size-6 mr-3">Artista</span>
+</div>
+<span class="has-text-grey has-text-weight-bold is-size-10 mr-3">0:00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<script src="js/masterplate.js"></script>
+<script src="js/navburger.js"></script>
+
+
+
+</body></html>

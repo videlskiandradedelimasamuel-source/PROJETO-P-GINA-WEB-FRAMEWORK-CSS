@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="pt-br" style="background-color: rgb(19, 19, 19) !important;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="css/custom-styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+      :root {
+          --mv-bg: #131313;
+          --mv-surface: #1c1b1b;
+          --mv-surface-lowest: #0e0e0e;
+          --mv-border: #2a2a2d;
+          --mv-green: #1ed760;
+          --mv-text: #ffffff;
+          --mv-muted: #9e9e9e;
+      }
+      html, body {
+          background-color: var(--mv-bg) !important;
+          color: var(--mv-text) !important;
+          font-family: 'Space Grotesk', sans-serif !important;
+          min-height: 100vh;
+      }
+      .navbar {
+          background-color: var(--mv-surface-lowest) !important;
+          border-bottom: 1px solid var(--mv-border) !important;
+          box-shadow: none !important;
+      }
+      .navbar-item.nav-hover-effect {
+          color: var(--mv-muted) !important;
+          transition: color 0.2s ease;
+      }
+      .navbar-item.nav-hover-effect:hover {
+          background-color: transparent !important;
+          color: var(--mv-green) !important;
+      }
+      .card {
+          background-color: var(--mv-surface) !important;
+          border: 1px solid var(--mv-border) !important;
+          border-radius: 8px !important;
+          box-shadow: none !important;
+          color: var(--mv-text) !important;
+          height: 100%;
+      }
+      .title {
+          color: var(--mv-text) !important;
+      }
+      .subtitle {
+          color: var(--mv-muted) !important;
+      }
+      .tag {
+          background-color: var(--mv-surface-lowest) !important;
+          border: 1px solid var(--mv-border) !important;
+          color: var(--mv-muted) !important;
+      }
+      .has-background-green {
+          background-color: var(--mv-green) !important;
+          border-color: var(--mv-green) !important;
+      }
+      .has-text-green {
+          color: var(--mv-green) !important;
+      }
+      .footer {
+          background-color: var(--mv-surface-lowest) !important;
+          border-top: 1px solid var(--mv-border) !important;
+          color: var(--mv-muted) !important;
+      }
+  </style>
+</head>
+<body class="has-background-dark has-text-white" style="background-color: rgb(19, 19, 19) !important;">
+
+    <nav class="navbar has-shadow p-2" role="navigation" aria-label="main-navigation">
+        <div class="navbar-brand">
+          <h1 class="navbar-item is-size-4 has-text-white has-text-weight-bold">Midnight Vinyl</h1>
+          <div class="navbar-burger" role="button" aria-label="menu" aria-expanded="false" data-target="navbar-links">
+            <span aria-hidden="true" class="has-text-green"></span>
+            <span aria-hidden="true" class="has-text-green"></span>
+            <span aria-hidden="true" class="has-text-green"></span>
+            <span aria-hidden="true" class="has-text-green"></span>
+          </div>
+        </div>
+        <div class="navbar-menu" id="navbar-links">
+          <div class="navbar-end">
+            <a href="#crate" class="navbar-item nav-hover-effect">
+              Crate Digger
+            </a>
+            <a href="#master" class="navbar-item nav-hover-effect">
+              Masterplate
+            </a>
+            <div class="navbar-item">
+              <div class="buttons">
+                <a href="signin.html" class="navbar-item is-rounded has-background-green has-text-black has-text-weight-bold mr-2" style="border-radius: 4px;">Sign In</a>
+                <a href="login.html" class="navbar-item is-rounded has-background-green has-text-black has-text-weight-bold" style="border-radius: 4px;">Log In</a>
+              </div>
+            </div>
+          </div>
+        </div>
+    </nav>
+
+    <section class="hero is-medium has-text-centered" style="background-color: rgb(19, 19, 19) !important;">
+      <div class="hero-body">
+        <div class="container">
+          <h1 class="title is-size-3-mobile is-size-1-desktop has-text-weight-bold has-text-white">The Late-Night Studio Session for your ears.</h1>
+          <p class="subtitle">High-fidelity curation. Minimalist precision. Build your masterplate in a focused, atmospheric environment designed for true audiophiles.</p>
+          <a href="signin.html" class="button is-rounded is-medium has-background-green has-text-black has-text-weight-bold" style="border-radius: 10px;">
+            <p class="p-3">Get Started</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background-color: rgb(19, 19, 19) !important;">
+      <div class="container">
+        <div class="columns is-multiline">
+          <div class="column is-8-tablet is-8-desktop" id="crate">
+            <div class="card is-flex is-flex-direction-column">
+              <div class="card-content">
+                <div class="tags is-justify-content-center">
+                  <div class="tag has-text-green">CRATE DIGGER</div>
+                </div>
+                <h2 class="title is-3 has-text-white">Drop your obsessions.</h2>
+                <p class="subtitle is-6">Our Crate Digger algorithm unearths deep cuts tailored to your precise acoustic signature. No algorithmic noise, just pure signal.</p>
+              </div>
+            </div>
+          </div>
+          <div class="column is-12-mobile is-4-tablet is-4-desktop">
+            <div class="card is-flex is-flex-direction-column is-justify-content-between">
+              <div class="card-content">
+                <div class="tags is-justify-content-center">
+                  <div class="tag">SPECTRUM</div>
+                </div>
+                <h2 class="title is-3 has-text-white">Sonic Profiling</h2>
+                <p class="subtitle is-6">Analyze frequencies and BPM matching for seamless transitions.</p>
+              </div>
+            </div>
+          </div>
+          <div class="column is-12-mobile is-full" id="master">
+            <div class="card is-flex is-flex-direction-column">
+              <div class="card-content">
+                <div class="tags is-justify-content-center">
+                  <div class="tag has-text-green">CORE WORKSPACE</div>
+                </div>
+                <h2 class="title is-1-desktop is-3-mobile has-text-white">The Masterplate.</h2>
+                <p class="subtitle is-5">The ultimate output. Assemble your curated tracks into a flawless, continuous mix. Export to high-fidelity formats ready for late-night listening sessions.</p>
+                <a href="#" class="button is-outlined has-text-green" style="border: 1px solid #1ed760; background: transparent;">EXPLORE THE PLATE</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer pb-6">
+      <div class="content has-text-centered">
+        <p>Copyright 2026 Midnight Vinyl</p>
+      </div>
+    </footer>
+
+    <script src="js/logado.js"></script>
+
+    <script src="js/navburger.js"></script>
+
+
+
+</body></html>
