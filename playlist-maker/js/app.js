@@ -35,13 +35,25 @@ btnLink.addEventListener('click', async (e) => {
     feedback.className = 'help is-success';
     feedback.innerHTML = 'Link adicionado com sucesso!';
 
-    fazerPlaylist();
+    await fazerPlaylist();
 
-});
+}); 
 
-// == APIS DO SPOTIFY E DEEZER == //
+// Função que indentifica o link //
 
-// Função que transforma o JSONP em uma Promise (para usar await)
+function identificarLink(link) {
+
+    if (link.includes("/track/")) return 'musica';
+
+    if (link.includes("/album/")) return 'album';
+
+    if (link.includes("/artist/")) return 'artista';
+
+    return 'desconhecido'
+
+}
+
+// Função que transforma o JSONP em uma Promise (para usar await) //
 
 function buscarNoDeezer(endpoint) {
 
@@ -79,7 +91,7 @@ function buscarNoDeezer(endpoint) {
 
 // == Embaralharar a playlist // ==
 
-function embaralhararPlaylist(playlistOrdenada) {
+async function embaralhararPlaylist(playlistOrdenada) {
 
     const playlistEmbaralhada = [];
 
@@ -107,7 +119,7 @@ function embaralhararPlaylist(playlistOrdenada) {
 
     }
 
-    salvarPlaylist(playlistEmbaralhada, duracaoTotal)
+    await salvarPlaylist(playlistEmbaralhada, duracaoTotal)
 
 }
 
@@ -163,7 +175,12 @@ async function salvarPlaylist(playlistFinal, duracaoTotal) {
 
         if (resSalvar.ok) {
 
-            alert('Playlist salva no perfil com sucesso!');
+            console.log("CHEGOU NO SUCESSO! O JSON SERVER RESPONDEU OK.");
+            console.log("O alerta vai aparecer agora!");
+            
+            alert('Playlist salva com sucesso!');
+            
+            console.log("O alerta foi fechado ou a página recarregou?");
 
         } else {
 
@@ -195,15 +212,43 @@ async function fazerPlaylist() {
 
     }
 
+    let nomeArtista = '';
+
     const linkSpotify = inputLink.value;
 
-    const resSpotify = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(linkSpotify)}`);
+    const tipo = identificarLink(linkSpotify);
 
-    const dadosSpotify = await resSpotify.json();
+    if (tipo === 'artista') {
 
-    console.log(dadosSpotify);
+        const resSpotify = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(linkSpotify)}`);
 
-    const nomeArtista = dadosSpotify.title;
+        const dadosSpotify = await resSpotify.json();
+
+        nomeArtista = dadosSpotify.title;
+
+    } 
+    
+    else {
+
+        const resSpotify = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(linkSpotify)}`);
+
+        const dadosSpotify = await resSpotify.json();
+
+        nomeArtista = dadosSpotify.title;
+
+        const buscaDeezer = await buscarNoDeezer(`search?q=${encodeURIComponent(nomeArtista)}`);
+
+        const primeiroResultado = buscaDeezer.data[0]
+
+        if (!primeiroResultado) {
+
+            throw new Error('Música/Álbum não encontrados no Deezer')
+
+        }
+
+        nomeArtista = primeiroResultado.artist.name
+
+    }
 
     const artistasUsados = [];
 
@@ -302,7 +347,7 @@ async function fazerPlaylist() {
 
         }
 
-        embaralhararPlaylist(playlistOrdenada)
+        await embaralhararPlaylist(playlistOrdenada)
 
     } catch (error) {
 
