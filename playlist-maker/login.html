@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="css/custom-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <title>Welcome to Midnight Vinyl</title>
+    <style>
+        :root {
+            --mv-bg: #131313;
+            --mv-surface: #1c1b1b;
+            --mv-surface-lowest: #0e0e0e;
+            --mv-border: #2a2a2d;
+            --mv-green: #1ed760;
+            --mv-text: #ffffff;
+            --mv-muted: #9e9e9e;
+        }
+        html, body {
+            background-color: var(--mv-bg) !important;
+            color: var(--mv-text) !important;
+            font-family: 'Space Grotesk', sans-serif !important;
+            min-height: 100vh;
+        }
+        .navbar {
+            background-color: var(--mv-surface-lowest) !important;
+            border-bottom: 1px solid var(--mv-border) !important;
+            box-shadow: none !important;
+        }
+        .box, .form-desktop {
+            background-color: var(--mv-surface) !important;
+            border: 1px solid var(--mv-border) !important;
+            border-radius: 8px !important;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+            color: var(--mv-text) !important;
+        }
+        .title {
+            color: var(--mv-text) !important;
+        }
+        .input {
+            background-color: var(--mv-bg) !important;
+            border: 1px solid var(--mv-border) !important;
+            color: var(--mv-text) !important;
+            border-radius: 6px !important;
+        }
+        .input::placeholder {
+            color: #666666 !important;
+        }
+        .input:focus {
+            border-color: var(--mv-green) !important;
+            box-shadow: 0 0 0 2px rgba(30, 215, 96, 0.2) !important;
+        }
+        .has-background-green {
+            background-color: var(--mv-green) !important;
+            border-color: var(--mv-green) !important;
+        }
+        .has-text-green {
+            color: var(--mv-green) !important;
+        }
+    </style>
+</head>
+<body class="has-text-white" style="background-color: #131313 !important;">
+
+    <nav class="navbar has-shadow py-3" role="navigation" aria-label="main-navigation">
+        <div class="navbar-brand">
+            <a href="landingpage.html" class="navbar-item is-size-4 has-text-white has-text-weight-bold">Midnight Vinyl</a>
+        </div>
+    </nav>
+
+
+    <section class="hero is-fullheight" style="background-color: rgb(19, 19, 19) !important;">
+        <div class="hero-body">
+            <div class="container">
+                <div class="columns is-centered">
+                    <div class="column is-8-tablet is-4-desktop">
+                        <form class="box form-desktop">
+                                <div class="field">
+                                    <h1 class="title is-3 pb-3 has-text-white">Welcome Back</h1>
+                                </div>
+                            
+                            <div class="field">
+                                <label class="label has-text-grey-light">E-mail</label>
+                                <div class="control">
+                                    <input type="email" class="input" id="email" placeholder="your_email@example.com" required="">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label class="label has-text-grey-light">Password</label>
+                                <div class="control">
+                                    <input type="password" class="input" id="password" placeholder="*********" required="">
+                                </div>
+                            </div>
+
+                            <div class="field has-addons is-flex is-flex-direction-column">
+                                <div class="buttons is-justify-content-center">
+                                    <button type="submit" class="button is-rounded is-small has-background-green has-text-black has-text-weight-bold">LOG IN</button>
+                                </div>
+                            </div>
+
+                            
+
+                            <div class="field">
+                                <p class="is-small has-text-grey">Don't have an account yet? <a href="signin.html" class="has-text-green is-underlined">Sign in</a></p>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/login.js"></script>
+
+</body></html>
