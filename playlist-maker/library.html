@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-br" style="background-color: rgb(19, 19, 19) !important">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Landing Page</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/custom-styles.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --mv-bg: #131313;
+        --mv-surface: #1c1b1b;
+        --mv-surface-lowest: #0e0e0e;
+        --mv-border: #2a2a2d;
+        --mv-green: #1ed760;
+        --mv-text: #ffffff;
+        --mv-muted: #9e9e9e;
+      }
+      html,
+      body {
+        background-color: var(--mv-bg) !important;
+        color: var(--mv-text) !important;
+        font-family: "Space Grotesk", sans-serif !important;
+        min-height: 100vh;
+      }
+      .navbar {
+        background-color: var(--mv-surface-lowest) !important;
+        border-bottom: 1px solid var(--mv-border) !important;
+        box-shadow: none !important;
+      }
+      .navbar-item.nav-hover-effect {
+        color: var(--mv-muted) !important;
+        transition: color 0.2s ease;
+      }
+      .navbar-item.nav-hover-effect:hover {
+        background-color: transparent !important;
+        color: var(--mv-green) !important;
+      }
+      .card {
+        background-color: var(--mv-surface) !important;
+        border: 1px solid var(--mv-border) !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+        color: var(--mv-text) !important;
+        transition: border-color 0.2s ease;
+      }
+      .card:hover {
+        border-color: var(--mv-green) !important;
+      }
+      .title {
+        color: var(--mv-text) !important;
+      }
+      .has-text-green {
+        color: var(--mv-green) !important;
+      }
+    </style>
+  </head>
+  <body class="has-text-white" style="background-color: #131313 !important">
+    <nav
+      aria-label="main-navigation"
+      class="navbar has-shadow p-2"
+      role="navigation"
+    >
+      <div class="navbar-brand">
+        <h1 class="navbar-item is-size-4 has-text-white has-text-weight-bold">
+          Midnight Vinyl
+        </h1>
+        <div
+          aria-expanded="false"
+          aria-label="menu"
+          class="navbar-burger"
+          data-target="navbar-links"
+          role="button"
+        >
+          <span aria-hidden="true" class="has-text-green"></span>
+          <span aria-hidden="true" class="has-text-green"></span>
+          <span aria-hidden="true" class="has-text-green"></span>
+          <span aria-hidden="true" class="has-text-green"></span>
+        </div>
+      </div>
+      <div class="navbar-menu" id="navbar-links">
+        <div class="navbar-end">
+          <a class="navbar-item nav-hover-effect" href="landingpage.html">
+            Home
+          </a>
+          <a class="navbar-item nav-hover-effect" href="cratedigger.html">
+            Crate Digger
+          </a>
+        </div>
+      </div>
+    </nav>
+    <section
+      class="hero is-medium has-text-centered"
+      style="background-color: rgb(19, 19, 19) !important"
+    >
+      <div class="hero-body">
+        <div class="container">
+          <h1
+            class="title is-size-3-mobile is-size-1-tablet has-text-weight-bold pt-0 has-text-white"
+          >
+            My playlists.
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+
+      <div class="container">
+
+        <div class="columns is-multiline" id="columns">
+          
+        </div>
+        
+      </div>
+
+    </section>
+    <script src="js/lib.js"></script>
+    <script src="js/logado.js"></script>
+    <script src="js/navburger.js"></script>
+  </body>
+</html>
